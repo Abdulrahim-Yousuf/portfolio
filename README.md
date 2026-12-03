@@ -1,47 +1,40 @@
-<div align="center">
-<img alt="Portfolio" src="https://github.com/dillionverma/portfolio/assets/16860528/57ffca81-3f0a-4425-b31d-094f61725455" width="90%">
-</div>
+# Abdulrahim Yousuf — Portfolio
 
-# Portfolio [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdillionverma%2Fportfolio)
+Next.js 16 (App Router) · TypeScript · plain CSS · fully static.
 
-Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed on Vercel.
+## Run locally
 
-# Features
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+```
 
-- Setup only takes a few minutes by editing the [single config file](./src/data/resume.tsx)
-- Built using Next.js 14, React, Typescript, Shadcn/UI, TailwindCSS, Framer Motion, Magic UI
-- Includes a blog
-- Responsive for different devices
-- Optimized for Next.js and Vercel
+## Edit content
 
-# Getting Started Locally
+All copy lives in **`src/content.ts`**: hero, projects, skills, experience, contact links.
+You shouldn't need to touch the components to update the site.
 
-1. Clone this repository to your local machine:
+Before going live:
+1. Set `links.email` in `src/content.ts` (the contact row shows a placeholder until you do).
+2. Add your CV as `public/cv.pdf`.
+3. If you move to your own domain, change `site.url` in `src/content.ts` (used for canonical, OG, sitemap).
 
-   ```bash
-   git clone https://github.com/dillionverma/portfolio
-   ```
+## Structure
 
-2. Move to the cloned directory
+```
+src/
+  content.ts              ← all text and links
+  app/
+    layout.tsx            ← fonts, metadata, theme script, Person schema
+    page.tsx              ← section order
+    globals.css           ← design tokens + section styles
+    opengraph-image.tsx   ← generated share image (1200×630)
+    sitemap.ts, robots.ts, icon.svg
+    fonts/                ← self-hosted variable fonts (Space Grotesk, Inter, JetBrains Mono)
+  components/             ← one component per section; ThemeToggle is the only client component
+```
 
-   ```bash
-   cd portfolio
-   ```
+## Deploy
 
-3. Install dependencies:
-
-   ```bash
-   pnpm install
-   ```
-
-4. Start the local Server:
-
-   ```bash
-   pnpm dev
-   ```
-
-5. Open the [Config file](./src/data/resume.tsx) and make changes
-
-# License
-
-Licensed under the [MIT license](https://github.com/dillionverma/portfolio/blob/main/LICENSE.md).
+Push to GitHub and import into Vercel (framework preset: Next.js), or run `npx vercel --prod`.

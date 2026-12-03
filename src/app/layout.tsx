@@ -1,73 +1,50 @@
-import Navbar from "@/components/navbar";
-import { ThemeProvider } from "@/components/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { DATA } from "@/data/resume";
-import { cn } from "@/lib/utils";
-import type { Metadata } from "next";
-import { Inter as FontSans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { links, site } from "@/content";
 import "./globals.css";
 
-const fontSans = FontSans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
+// Self-hosted variable fonts (no Google request at build or run time).
+// Inter with its optical-size axis: browsers switch to the Display cut automatically at headline sizes.
+const body = localFont({ src: "./fonts/inter-latin-opsz-normal.woff2", weight: "100 900", variable: "--f-body", display: "swap" });
+const dot = localFont({ src: "./fonts/doto-latin-wght-normal.woff2", weight: "100 900", variable: "--f-dot", display: "swap" });
+const mono = localFont({ src: "./fonts/jetbrains-mono-latin-wght-normal.woff2", weight: "100 800", variable: "--f-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(DATA.url),
-  title: {
-    default: DATA.name,
-    template: `%s | ${DATA.name}`,
-  },
-  description: DATA.description,
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: `${DATA.name}`,
-    description: DATA.description,
-    url: DATA.url,
-    siteName: `${DATA.name}`,
-    locale: "en_US",
     type: "website",
+    url: "/",
+    title: `${site.name} — I build software products, then I try to break them`,
+    description: `${site.role} at ${site.employer} and full-stack developer. 5+ years shipping and testing production platforms in Oman.`,
+    siteName: site.fullName,
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  twitter: {
-    title: `${DATA.name}`,
-    card: "summary_large_image",
-  },
-  verification: {
-    google: "",
-    yandex: "",
-  },
+  twitter: { card: "summary_large_image", site: links.x.handle, creator: links.x.handle },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#050507" };
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  alternateName: site.fullName,
+  jobTitle: site.role,
+  worksFor: { "@type": "Organization", name: site.employer },
+  address: { "@type": "PostalAddress", addressLocality: "Muscat", addressCountry: "OM" },
+  url: site.url,
+  sameAs: [links.github.href, links.linkedin.href, links.x.href],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased max-w-2xl mx-auto py-12 sm:py-24 px-6",
-          fontSans.variable
-        )}
-      >
-        <ThemeProvider attribute="class" defaultTheme="light">
-          <TooltipProvider delayDuration={0}>
-            {children}
-            <Navbar />
-          </TooltipProvider>
-        </ThemeProvider>
-      </body>
+    <html lang="en" className={`${body.variable} ${mono.variable} ${dot.variable}`}>
+      <head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
